@@ -1,0 +1,196 @@
+/* Premium Dark Navy & Deep Purple Theme for Fitness & Wellness Data Analytics */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Main canvas gradient */
+.stApp {
+    background: radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 88% 15%, rgba(0, 229, 255, 0.11) 0%, transparent 42%),
+                linear-gradient(160deg, #090d1c 0%, #10132a 50%, #161130 100%);
+    color: #F1F5F9;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0d1124 0%, #14122d 100%);
+    border-right: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+/* Hero banner */
+.hero-banner {
+    background: linear-gradient(135deg, rgba(20, 24, 51, 0.92) 0%, rgba(36, 23, 72, 0.88) 100%);
+    border: 1px solid rgba(0, 229, 255, 0.24);
+    border-radius: 16px;
+    padding: 1.35rem 1.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    animation: fadeSlideIn 0.45s ease-out;
+}
+
+.hero-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #00E5FF 0%, #60A5FA 45%, #C084FC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    color: #94A3B8;
+    font-size: 0.94rem;
+    margin: 0;
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: linear-gradient(145deg, rgba(22, 27, 56, 0.92) 0%, rgba(16, 19, 42, 0.96) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.24);
+    border-radius: 14px;
+    padding: 1.05rem 1.15rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    animation: fadeSlideIn 0.4s ease-out;
+    margin-bottom: 0.75rem;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0, 229, 255, 0.14);
+    border-color: rgba(0, 229, 255, 0.45);
+}
+
+.kpi-accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.kpi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94A3B8;
+}
+
+.kpi-icon {
+    font-size: 1.1rem;
+    opacity: 0.92;
+}
+
+.kpi-value {
+    font-size: 1.68rem;
+    font-weight: 800;
+    color: #F8FAFC;
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
+}
+
+.kpi-sub {
+    font-size: 0.78rem;
+    color: #CBD5E1;
+    opacity: 0.85;
+}
+
+/* Section Headers */
+.section-header {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #E2E8F0;
+    margin: 1.1rem 0 0.6rem 0;
+    padding-left: 0.65rem;
+    border-left: 3px solid #00E5FF;
+}
+
+/* Key Insights Panel */
+.insights-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.09) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.30);
+    border-left: 4px solid #10B981;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.9rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.insights-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #34D399;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.insights-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #E2E8F0;
+    font-size: 0.91rem;
+    line-height: 1.6;
+}
+
+.insights-list li {
+    margin-bottom: 0.25rem;
+}
+
+/* Architecture Cards */
+.arch-card {
+    background: rgba(20, 24, 51, 0.85);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 12px;
+    padding: 0.95rem 1.1rem;
+    height: 100%;
+}
+
+.arch-step {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #00E5FF;
+    margin-bottom: 0.25rem;
+}
+
+.arch-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 0.35rem;
+}
+
+.arch-desc {
+    font-size: 0.84rem;
+    color: #94A3B8;
+    line-height: 1.45;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
