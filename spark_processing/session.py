@@ -10,12 +10,13 @@ def get_spark_session(app_name: str = "FitnessWellnessDataWarehouse") -> SparkSe
     os.environ.setdefault("PYSPARK_PYTHON", os.sys.executable)
     os.environ.setdefault("PYSPARK_DRIVER_PYTHON", os.sys.executable)
 
+    driver_mem = os.environ.get("SPARK_DRIVER_MEMORY", "2g")
     spark = (
         SparkSession.builder.appName(app_name)
         .master("local[*]")
         .config("spark.sql.adaptive.enabled", "true")
         .config("spark.sql.shuffle.partitions", "8")
-        .config("spark.driver.memory", "4g")
+        .config("spark.driver.memory", driver_mem)
         .config("spark.ui.showConsoleProgress", "false")
         .getOrCreate()
     )

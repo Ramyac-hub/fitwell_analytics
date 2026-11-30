@@ -5,6 +5,8 @@ Main Streamlit application entry point.
 
 from datetime import date
 from pathlib import Path
+import urllib.request
+import zipfile
 import streamlit as st
 
 from preprocessing.cleaner import DataQualityReport, load_and_clean_fitness_data
@@ -38,8 +40,25 @@ def load_css() -> None:
         st.markdown(f"<style>{CSS_PATH.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 
+KAGGLE_ZIP_URL = "https://www.kaggle.com/api/v1/datasets/download/smayanj/fitness-tracker-dataset"
+
+
+def ensure_dataset_present() -> None:
+    """Download and extract the Kaggle dataset on first cloud boot if not already present."""
+    if DATA_PATH.exists():
+        return
+    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    zip_path = DATA_PATH.parent / "dataset.zip"
+    urllib.request.urlretrieve(KAGGLE_ZIP_URL, zip_path)
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        zf.extractall(DATA_PATH.parent)
+    if zip_path.exists():
+        zip_path.unlink()
+
+
 @st.cache_resource(show_spinner="Initializing Apache Spark & Star Schema Data Warehouse (1M records)...")
 def init_warehouse():
+    ensure_dataset_present()
     if not DATA_PATH.exists():
         raise FileNotFoundError(f"Dataset not found at {DATA_PATH}. Please place fitness_tracker_dataset.csv in data/raw/.")
     spark = get_spark_session()
